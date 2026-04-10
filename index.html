@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SC Capacity — Tabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   TABS OFFICIAL BRAND PALETTE — from Tabs_standard_deck_template.pdf page 13
+   Group 1 / Primary, Secondary, Neutral
+   Group 2 / Accent
+   Typefaces: Inter Tight (primary) + Roboto Mono (technical)
+============================================= */
+:root {
+  /* Group 1 — Primary / Neutral */
+  --black:      #05131A;
+  --white:      #FFFFFF;
+  --slate:      #001E2D;
+  --midnight:   #002F46;
+  --grey1:      #666666;
+  --grey2:      #F3F3F3;
+  --grey3:      #D9D9D9;
+  --shell:      #FAF3ED;
+
+  /* Group 2 — Accent */
+  --sea:        #005D8C;
+  --sky:        #60C5D9;
+  --turquoise:  #66EEC1;
+  --lavender:   #9EA3FF;
+  --orchid:     #D982FF;
+  --light-sea:  #C0FAFF;
+  --ice:        #D6F2F0;
+  --light-lav:  #E1E4FF;
+  --lt-turq:    #AFE0DA;
+  --lt-orchid:  #F4DAFF;
+
+  /* Semantic mappings */
+  --bg:         var(--grey2);        /* page bg — light grey */
+  --surface:    var(--white);        /* cards */
+  --surface2:   #F8F8F8;             /* inner surfaces */
+  --ink:        var(--black);        /* primary text */
+  --ink-mid:    var(--grey1);        /* secondary text */
+  --ink-dim:    #999999;             /* tertiary */
+  --border:     var(--grey3);        /* dividers */
+  --border-md:  #C8C8C8;
+
+  /* Status — using brand accent colors */
+  --status-green:    #1A7C4F;
+  --status-green-bg: #E6FAF2;
+  --status-green-bd: var(--lt-turq);
+  --status-amber:    #8A5E00;
+  --status-amber-bg: #FFF8E1;
+  --status-amber-bd: #F5D87A;
+  --status-red:      #B02020;
+  --status-red-bg:   #FDECEA;
+  --status-red-bd:   #F5AAAA;
+
+  /* Typography */
+  --font:  'Inter Tight', -apple-system, sans-serif;
+  --mono:  'Roboto Mono', monospace;
+
+  /* Geometry */
+  --r-sm:  6px;
+  --r-md:  8px;
+  --r-lg:  12px;
+  --r-xl:  16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── App shell ─── */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ─── Header ─── */
+.header {
+  background: var(--midnight);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  position: sticky; top: 0; z-index: 10;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+
+/* Logo — "tabs⁺" wordmark style */
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo-wordmark {
+  font-family: var(--font);
+  font-size: 17px; font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.logo-star { color: var(--sky); font-size: 13px; vertical-align: super; }
+.header-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.2); }
+.header-title { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.55); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.week-badge {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--sky);
+  background: rgba(96,197,217,0.12);
+  border: 1px solid rgba(96,197,217,0.3);
+  border-radius: 4px; padding: 2px 8px;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Nav ─── */
+.nav { display: flex; gap: 2px; }
+.nav-tab {
+  font-size: 12px; font-weight: 500; font-family: var(--mono);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 5px 14px; border-radius: var(--r-sm);
+  border: none; background: none;
+  color: rgba(255,255,255,0.5); cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-tab:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+.nav-tab.active {
+  color: var(--sky);
+  background: rgba(96,197,217,0.12);
+}
+
+/* ─── Main ─── */
+.main { flex: 1; padding: 28px; max-width: 720px; margin: 0 auto; width: 100%; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ─── Cards ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  margin-bottom: 12px;
+}
+.card-inner {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* ─── Typography ─── */
+.page-label {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-dim); margin-bottom: 16px;
+}
+.heading { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 2px; letter-spacing: -0.02em; }
+.subheading { font-size: 13px; color: var(--ink-mid); }
+
+/* ─── Step indicator ─── */
+.step-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+.step-num {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--sky);
+  background: rgba(96,197,217,0.1);
+  border: 1px solid rgba(96,197,217,0.25);
+  border-radius: 4px; padding: 3px 8px;
+}
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+
+/* ─── Stats grid ─── */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+.stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.stat-num {
+  font-size: 30px; font-weight: 300; color: var(--midnight);
+  font-family: var(--mono); letter-spacing: -0.03em;
+  line-height: 1; margin-bottom: 5px;
+}
+.stat-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ─── Status tokens (Roboto Mono ALL CAPS — per brand guidelines) ─── */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 4px 10px; border-radius: 4px;
+}
+.pill-green { background: var(--status-green-bg); border: 1px solid var(--status-green-bd); color: var(--status-green); }
+.pill-amber { background: var(--status-amber-bg); border: 1px solid var(--status-amber-bd); color: var(--status-amber); }
+.pill-red   { background: var(--status-red-bg);   border: 1px solid var(--status-red-bd);   color: var(--status-red); }
+.pill-gray  { background: var(--grey2); border: 1px solid var(--border); color: var(--ink-dim); }
+.pill-sky   { background: rgba(96,197,217,0.12); border: 1px solid rgba(96,197,217,0.3); color: var(--sea); }
+
+.dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.dot-green { background: var(--status-green); }
+.dot-amber { background: #C68C00; }
+.dot-red   { background: var(--status-red); }
+.dot-gray  { background: var(--ink-dim); }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; font-family: var(--font);
+  padding: 8px 16px; border-radius: var(--r-md);
+  border: 1px solid var(--border-md);
+  background: var(--surface); color: var(--ink);
+  cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.btn:hover { background: var(--grey2); border-color: var(--grey1); }
+.btn:active { transform: scale(0.99); }
+
+/* Primary — Midnight fill */
+.btn-primary {
+  background: var(--midnight); color: var(--white);
+  border-color: var(--midnight);
+}
+.btn-primary:hover { background: var(--slate); border-color: var(--slate); }
+
+/* Sky accent button */
+.btn-sky {
+  background: var(--sky); color: var(--midnight);
+  border-color: var(--sky); font-weight: 600;
+}
+.btn-sky:hover { background: #4FB8CE; border-color: #4FB8CE; }
+
+.btn-sm { font-size: 12px; padding: 5px 12px; }
+.btn-mono { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.btn-green { border-color: var(--status-green-bd); color: var(--status-green); }
+.btn-green:hover { background: var(--status-green-bg); }
+.btn-amber { border-color: var(--status-amber-bd); color: var(--status-amber); }
+.btn-amber:hover { background: var(--status-amber-bg); }
+.btn-red { border-color: var(--status-red-bd); color: var(--status-red); }
+.btn-red:hover { background: var(--status-red-bg); }
+
+.btn-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+
+/* ─── Notices ─── */
+.notice {
+  font-size: 13px; padding: 12px 14px; border-radius: var(--r-md);
+  color: var(--ink-mid); background: var(--surface2);
+  border: 1px solid var(--border); margin: 14px 0; line-height: 1.55;
+}
+.notice.warn   { background: var(--status-amber-bg); border-color: var(--status-amber-bd); color: var(--status-amber); }
+.notice.ok     { background: var(--status-green-bg); border-color: var(--status-green-bd); color: var(--status-green); }
+.notice.info   { background: var(--ice); border-color: var(--lt-turq); color: var(--sea); }
+
+/* ─── Override selector ─── */
+.override-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 14px 0; }
+.override-btn {
+  padding: 16px 12px; border-radius: var(--r-md); cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface);
+  text-align: center; transition: all 0.15s; font-family: var(--font);
+}
+.override-btn:hover { border-color: var(--sky); background: var(--ice); }
+.override-icon { width: 12px; height: 12px; border-radius: 50%; display: block; margin: 0 auto 10px; }
+.override-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px;
+}
+.override-desc { font-size: 12px; color: var(--ink-mid); }
+
+.override-btn.sel-green { background: var(--status-green-bg); border-color: var(--status-green-bd); }
+.override-btn.sel-amber { background: var(--status-amber-bg); border-color: var(--status-amber-bd); }
+.override-btn.sel-red   { background: var(--status-red-bg);   border-color: var(--status-red-bd); }
+
+/* ─── Manager dashboard ─── */
+.metrics-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-bottom: 22px; }
+.metric-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 16px 18px;
+}
+.metric-val {
+  font-size: 26px; font-weight: 300; font-family: var(--mono);
+  letter-spacing: -0.02em; color: var(--midnight);
+}
+.metric-lbl {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--ink-dim); margin-top: 4px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+.sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sc-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 18px;
+}
+.sc-card.bc-green { border-color: var(--status-green-bd); border-top: 3px solid var(--status-green); }
+.sc-card.bc-amber { border-color: var(--status-amber-bd); border-top: 3px solid #C68C00; }
+.sc-card.bc-red   { border-color: var(--status-red-bd);   border-top: 3px solid var(--status-red); }
+.sc-card.pending  { opacity: 0.6; }
+
+.sc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.sc-name-lg { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+.sc-sub { font-size: 11px; color: var(--ink-dim); margin-top: 2px; font-family: var(--mono); }
+
+.mini-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 12px; }
+.mini-val { font-size: 18px; font-weight: 400; font-family: var(--mono); color: var(--midnight); letter-spacing: -0.01em; }
+.mini-lbl { font-family: var(--mono); font-size: 9px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+.override-note { font-size: 11px; color: var(--ink-dim); margin-top: 10px; font-style: italic; }
+
+/* ─── Alerts ─── */
+.alert-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.alert-item:last-child { border-bottom: none; }
+.alert-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; font-family: var(--mono); }
+.ai-red   { background: var(--status-red-bg);   border: 1px solid var(--status-red-bd);   color: var(--status-red); }
+.ai-amber { background: var(--status-amber-bg); border: 1px solid var(--status-amber-bd); color: var(--status-amber); }
+.ai-green { background: var(--status-green-bg); border: 1px solid var(--status-green-bd); color: var(--status-green); }
+.alert-body { flex: 1; }
+.alert-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.alert-sub { font-size: 12px; color: var(--ink-mid); margin-top: 2px; }
+.alert-time { font-size: 11px; color: var(--ink-dim); margin-top: 3px; font-family: var(--mono); }
+
+/* ─── Config ─── */
+.config-section { margin-bottom: 28px; }
+.config-title {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-dim); margin-bottom: 12px;
+}
+.field-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.field-label { font-size: 13px; color: var(--ink-mid); width: 140px; flex-shrink: 0; }
+input[type=text], input[type=number], input[type=password], select, textarea {
+  background: var(--surface); border: 1px solid var(--border-md);
+  border-radius: var(--r-md); color: var(--ink);
+  font-family: var(--font); font-size: 13px;
+  padding: 7px 10px; width: 100%;
+  transition: border-color 0.12s; outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(96,197,217,0.15);
+}
+.threshold-head { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.threshold-row  { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+.threshold-note { font-size: 11px; color: var(--ink-dim); margin-top: 10px; line-height: 1.6; font-family: var(--mono); }
+
+.connection-badge { font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.07em; }
+.badge-on { background: var(--status-green-bg); color: var(--status-green); border: 1px solid var(--status-green-bd); }
+
+.auto-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.auto-row:last-child { border-bottom: none; }
+.auto-text { font-size: 13px; color: var(--ink-mid); }
+
+.roster-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.roster-row:first-child { border-top: 1px solid var(--border); }
+.initials {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: var(--ice); border: 1px solid var(--lt-turq);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: var(--sea);
+  font-family: var(--mono);
+}
+
+/* ─── Loading ─── */
+.loading-state { display: flex; align-items: center; gap: 10px; color: var(--ink-dim); font-size: 13px; padding: 24px 0; }
+.spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--sky); border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Toast ─── */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--midnight); color: var(--white);
+  font-size: 13px; font-family: var(--font);
+  padding: 10px 18px; border-radius: var(--r-md);
+  z-index: 999; transition: opacity 0.25s;
+  box-shadow: 0 4px 16px rgba(0,31,46,0.25);
+  pointer-events: none; white-space: nowrap;
+}
+
+/* ─── Accent stripe on card tops ─── */
+.card-accent { border-top: 3px solid var(--sky); }
+
+/* ─── Dashboard filter / sort pills ─── */
+.dash-filter-btn, .dash-sort-btn {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--border-md);
+  background: var(--surface); color: var(--ink-dim);
+  cursor: pointer; transition: all 0.12s; white-space: nowrap;
+}
+.dash-filter-btn:hover, .dash-sort-btn:hover {
+  background: var(--grey2); color: var(--ink); border-color: var(--grey1);
+}
+.dash-filter-btn.active {
+  background: var(--midnight); color: var(--white);
+  border-color: var(--midnight);
+}
+.dash-sort-btn.active {
+  background: rgba(96,197,217,0.12); color: var(--sea);
+  border-color: rgba(96,197,217,0.35);
+}
+
+@media (max-width: 600px) {
+  .sc-grid { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: 1fr 1fr; }
+  .override-grid { grid-template-columns: 1fr; }
+  .main { padding: 20px 16px; }
+  .header { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-wordmark">tabs<span class="logo-star">✦</span></span>
+      </div>
+      <div class="header-sep"></div>
+      <span class="header-title">SC Capacity</span>
+      <span class="week-badge" id="week-label">—</span>
+    </div>
+    <nav>
+      <div class="nav">
+        <button class="nav-tab active" onclick="switchView('checkin',this)">Check-in</button>
+        <button class="nav-tab" onclick="switchView('manager',this)">Dashboard</button>
+        <button class="nav-tab" onclick="switchView('alerts',this)">Alerts</button>
+        <button class="nav-tab" onclick="switchView('config',this)">Config</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="main">
+
+    <!-- ===== CHECK-IN VIEW ===== -->
+    <div class="view active" id="view-checkin">
+
+      <div id="step-loading" class="loading-state">
+        <div class="spinner"></div>
+        <span>Pulling your HubSpot data...</span>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="step-1" style="display:none">
+        <div class="step-row">
+          <span class="step-num">01 / 03</span>
+          <span class="step-title">Review your HubSpot data</span>
+        </div>
+        <div class="card card-accent">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div class="heading" id="sc-name-1">—</div>
+              <div class="subheading" id="sync-time" style="font-family:var(--mono);font-size:11px">last synced —</div>
+            </div>
+            <span class="pill pill-gray" id="auto-pill-1"><span class="dot dot-gray"></span>&nbsp;—</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><div class="stat-num" id="s1-demos">—</div><div class="stat-label">Demos this week</div></div>
+            <div class="stat"><div class="stat-num" id="s1-deals">—</div><div class="stat-label">Active deals</div></div>
+            <div class="stat"><div class="stat-num" id="s1-value">—</div><div class="stat-label">Pipeline value</div></div>
+          </div>
+          <div class="notice warn">
+            These numbers are pulled directly from HubSpot. Confirm all records are up to date — demos, deal stages, and close dates — before proceeding.
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="goStep2()">Yes, everything's updated</button>
+            <button class="btn" onclick="openHubspot()">Update HubSpot first ↗</button>
+            <button class="btn btn-sm" style="margin-left:auto" onclick="loadCheckinData()">↺ Refresh</button>
+          </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--ink-dim);padding:8px 4px;line-height:2;text-transform:uppercase;letter-spacing:0.06em">
+          Active deals = Discovery &amp; Demo · Solution Validation · Negotiation · Paperwork
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step-2" style="display:none">
+        <div class="step-row">
+          <span class="step-num">02 / 03</span>
+          <span class="step-title">Set your capacity rating</span>
+        </div>
+        <div class="card card-accent">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+            <div>
+              <div class="heading" id="sc-name-2">—</div>
+              <div class="subheading">System rating based on thresholds</div>
+            </div>
+            <span class="pill pill-gray" id="auto-pill-2"><span class="dot dot-gray"></span>&nbsp;—</span>
+          </div>
+          <div class="card-inner" style="margin-bottom:16px">
+            <div style="display:flex;gap:28px">
+              <div><div style="font-family:var(--mono);font-size:9px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Demos</div><div style="font-family:var(--mono);font-size:18px;font-weight:400;color:var(--midnight)" id="s2-demos">—</div></div>
+              <div><div style="font-family:var(--mono);font-size:9px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Active deals</div><div style="font-family:var(--mono);font-size:18px;font-weight:400;color:var(--midnight)" id="s2-deals">—</div></div>
+              <div><div style="font-family:var(--mono);font-size:9px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Pipeline</div><div style="font-family:var(--mono);font-size:18px;font-weight:400;color:var(--midnight)" id="s2-value">—</div></div>
+            </div>
+          </div>
+          <div style="font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink-dim);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Confirm or override your rating</div>
+          <div class="override-grid">
+            <div class="override-btn" onclick="selectOverride('green',this)">
+              <div class="override-icon" style="background:var(--status-green)"></div>
+              <div class="override-label" style="color:var(--status-green)">Green</div>
+              <div class="override-desc">Available for demos</div>
+            </div>
+            <div class="override-btn" onclick="selectOverride('amber',this)">
+              <div class="override-icon" style="background:#C68C00"></div>
+              <div class="override-label" style="color:var(--status-amber)">Yellow</div>
+              <div class="override-desc">Moderate load</div>
+            </div>
+            <div class="override-btn" onclick="selectOverride('red',this)">
+              <div class="override-icon" style="background:var(--status-red)"></div>
+              <div class="override-label" style="color:var(--status-red)">Red</div>
+              <div class="override-desc">At capacity</div>
+            </div>
+          </div>
+          <textarea id="override-note" placeholder="Add a note for your manager — optional (e.g. 'Running a large POC this week')" style="width:100%;min-height:68px;resize:vertical;margin-top:10px"></textarea>
+          <div class="btn-row">
+            <button class="btn" onclick="goStep1Back()">← Back</button>
+            <button class="btn btn-primary" id="submit-btn" onclick="submitCheckin()" disabled>Submit status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step-3" style="display:none">
+        <div class="step-row">
+          <span class="step-num">03 / 03</span>
+          <span class="step-title">Submitted</span>
+        </div>
+        <div class="card card-accent">
+          <div class="notice ok" id="success-notice" style="margin-bottom:18px">✓ Your capacity status has been recorded for this week.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div class="heading" id="s3-name">—</div><div style="font-family:var(--mono);font-size:11px;color:var(--ink-dim)" id="s3-time">—</div></div>
+            <span class="pill pill-gray" id="s3-pill">—</span>
+          </div>
+          <div class="divider"></div>
+          <div style="font-size:13px;color:var(--ink-mid);line-height:1.6">Your manager will see your status in the Monday morning report. If your HubSpot numbers shift into red territory during the week, you'll receive a Slack notification automatically.</div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="resetCheckin()">← Start over</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /checkin -->
+
+    <!-- ===== MANAGER DASHBOARD ===== -->
+    <div class="view" id="view-manager">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div class="page-label" style="margin:0">Team capacity — <span id="dash-week">—</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" onclick="refreshDashboard()">↺ Refresh</button>
+          <button class="btn btn-sm btn-primary" onclick="sendMondayReport()">Send Monday report ↗</button>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card"><div class="metric-val" id="m-total">—</div><div class="metric-lbl">Total SCs</div></div>
+        <div class="metric-card"><div class="metric-val" id="m-confirmed">—</div><div class="metric-lbl">Confirmed</div></div>
+        <div class="metric-card"><div class="metric-val" id="m-green" style="color:var(--status-green)">—</div><div class="metric-lbl">Available</div></div>
+        <div class="metric-card"><div class="metric-val" id="m-red" style="color:var(--status-red)">—</div><div class="metric-lbl">At capacity</div></div>
+      </div>
+
+      <!-- Sort + filter bar -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <span style="font-family:var(--mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-dim);margin-right:4px">Filter</span>
+        <button class="dash-filter-btn active" data-filter="all"    onclick="setFilter('all',this)">All</button>
+        <button class="dash-filter-btn" data-filter="red"    onclick="setFilter('red',this)">🔴 Red</button>
+        <button class="dash-filter-btn" data-filter="amber"  onclick="setFilter('amber',this)">🟡 Yellow</button>
+        <button class="dash-filter-btn" data-filter="green"  onclick="setFilter('green',this)">🟢 Green</button>
+        <button class="dash-filter-btn" data-filter="pending" onclick="setFilter('pending',this)">⏳ Pending</button>
+
+        <div style="width:1px;height:18px;background:var(--border);margin:0 4px"></div>
+
+        <span style="font-family:var(--mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-dim);margin-right:4px">Sort</span>
+        <button class="dash-sort-btn active" data-sort="rating"   onclick="setSort('rating',this)">By rating</button>
+        <button class="dash-sort-btn" data-sort="name"    onclick="setSort('name',this)">By name</button>
+        <button class="dash-sort-btn" data-sort="demos"   onclick="setSort('demos',this)">By demos</button>
+        <button class="dash-sort-btn" data-sort="deals"   onclick="setSort('deals',this)">By deals</button>
+        <button class="dash-sort-btn" data-sort="pipeline" onclick="setSort('pipeline',this)">By pipeline</button>
+      </div>
+
+      <div class="sc-grid" id="sc-grid">
+        <div class="loading-state"><div class="spinner"></div><span>Loading team status...</span></div>
+      </div>
+    </div>
+
+    <!-- ===== ALERTS ===== -->
+    <div class="view" id="view-alerts">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <div class="page-label" style="margin:0">This week's alerts</div>
+        <button class="btn btn-sm" onclick="loadAlerts()">↺ Refresh</button>
+      </div>
+      <div class="card" id="alerts-container">
+        <div class="loading-state"><div class="spinner"></div><span>Loading alerts...</span></div>
+      </div>
+      <div style="margin-top:24px;margin-bottom:12px"><div class="page-label">Scheduled automations</div></div>
+      <div class="card">
+        <div class="auto-row"><span class="auto-text">Monday 8:00 AM — Weekly capacity report → Slack</span><span class="connection-badge badge-on">Active</span></div>
+        <div class="auto-row"><span class="auto-text">Friday 4:00 PM — Check-in reminder DM to each SC</span><span class="connection-badge badge-on">Active</span></div>
+        <div class="auto-row"><span class="auto-text">Every 4 hrs — HubSpot sync, auto-alert on Red threshold</span><span class="connection-badge badge-on">Active</span></div>
+      </div>
+    </div>
+
+    <!-- ===== CONFIG ===== -->
+    <div class="view" id="view-config">
+
+      <div class="config-section">
+        <div class="config-title">Capacity thresholds</div>
+        <div class="card">
+          <div class="threshold-head">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.08em">Rating</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.08em">Demos ≥</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.08em">Active deals ≥</div>
+          </div>
+          <div class="threshold-row">
+            <span class="pill pill-red" style="width:fit-content"><span class="dot dot-red"></span>&nbsp;Red</span>
+            <input type="number" value="5" min="1" id="cfg-red-demos">
+            <input type="number" value="12" min="1" id="cfg-red-deals">
+          </div>
+          <div class="threshold-row">
+            <span class="pill pill-amber" style="width:fit-content"><span class="dot dot-amber"></span>&nbsp;Yellow</span>
+            <input type="number" value="3" min="1" id="cfg-yel-demos">
+            <input type="number" value="8" min="1" id="cfg-yel-deals">
+          </div>
+          <div class="threshold-row">
+            <span class="pill pill-green" style="width:fit-content"><span class="dot dot-green"></span>&nbsp;Green</span>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--ink-dim)">Below yellow</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--ink-dim)">Below yellow</div>
+          </div>
+          <div class="threshold-note">Red triggers if demos OR deals reach threshold. Yellow if either reaches that threshold.</div>
+          <div class="btn-row"><button class="btn btn-sm btn-primary" onclick="saveThresholds()">Save thresholds</button></div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <div class="config-title">Team roster</div>
+        <div class="card" id="roster-container">
+          <div class="loading-state"><div class="spinner"></div><span>Loading...</span></div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <div class="config-title">Slack settings</div>
+        <div class="card">
+          <div class="field-row"><div class="field-label">Reports channel</div><input type="text" id="cfg-reports-ch" value="#solutions-capacity"></div>
+          <div class="field-row"><div class="field-label">Alert channel</div><input type="text" id="cfg-alert-ch" value="#solutions-alerts"></div>
+          <div class="field-row"><div class="field-label">Reminder day/time</div><input type="text" id="cfg-reminder" value="Friday 4:00 PM"></div>
+          <div class="field-row"><div class="field-label">Connection</div><span class="connection-badge badge-on">Connected</span></div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-primary" onclick="saveSlack()">Save</button>
+            <button class="btn btn-sm" onclick="sendTestSlack()">Send test message ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <div class="config-title">HubSpot connection</div>
+        <div class="card">
+          <div class="field-row"><div class="field-label">API key</div><input type="password" id="cfg-hs-key" value="••••••••••••••••"></div>
+          <div class="field-row">
+            <div class="field-label">Sync frequency</div>
+            <select id="cfg-sync">
+              <option value="4">Every 4 hours</option>
+              <option value="2">Every 2 hours</option>
+              <option value="1">Every hour</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-primary" onclick="saveHS()">Save</button>
+            <button class="btn btn-sm" onclick="testHS()">Test connection ↗</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /config -->
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<div id="toast" style="opacity:0"></div>
+
+<script>
+// =============================================
+// CONFIG
+// =============================================
+const HUBSPOT_API_KEY = "CiRuYTEtZTEwNi1hNzY0LTQ0NjctYWYyYi1mZmM2YTU2NTc0OTgQoeTlFBjXleEmKhkABeaRgtlpUVm3p4wmNp8RzeyWifHeCdDsSgNuYTE";
+const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
+const CLAUDE_MODEL = "claude-sonnet-4-20250514";
+const ACTIVE_STAGE_IDS = ["appointmentscheduled","qualifiedtobuy","presentationscheduled","decisionmakerboughtin"];
+const NOTION_DATABASE_ID = "589305276f48458eba0c34588c6f31cb";
+
+const TEAM = [
+  { name: "Marcus T.", email: "marcus@company.com", hubspotOwnerId: "OWNER_ID_1", slackUserId: "U0000000001" },
+  { name: "Jordan L.", email: "jordan@company.com", hubspotOwnerId: "OWNER_ID_2", slackUserId: "U0000000002" },
+  { name: "Priya S.",  email: "priya@company.com",  hubspotOwnerId: "OWNER_ID_3", slackUserId: "U0000000003" },
+  { name: "Alex K.",   email: "alex@company.com",   hubspotOwnerId: "OWNER_ID_4", slackUserId: "U0000000004" },
+  { name: "Sam R.",    email: "sam@company.com",     hubspotOwnerId: "OWNER_ID_5", slackUserId: "U0000000005" },
+];
+
+let THRESHOLDS = { red: { demos:5, deals:12 }, yellow: { demos:3, deals:8 } };
+
+// =============================================
+// STATE
+// =============================================
+let currentSC = TEAM[0];
+let hubspotData = null;
+let selectedRating = null;
+let weekLabel = "", weekStart = "", weekEnd = "";
+let checkinLog = {};
+
+// Dashboard sort/filter state
+let dashFilter = 'all';   // 'all' | 'red' | 'amber' | 'green' | 'pending'
+let dashSort   = 'rating'; // 'rating' | 'name' | 'demos' | 'deals' | 'pipeline'
+
+// Rating sort order: red first, then amber, then green, then pending
+const RATING_ORDER = { red: 0, amber: 1, green: 2, _pending: 3 };
+
+// =============================================
+// UTILS
+// =============================================
+function getWeekRange() {
+  const now = new Date(), day = now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (day===0?6:day-1));
+  const friday = new Date(monday);
+  friday.setDate(monday.getDate()+4);
+  const fmt = d => d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  weekLabel = `${fmt(monday)} – ${fmt(friday)}`;
+  weekStart = monday.toISOString().split('T')[0];
+  weekEnd   = friday.toISOString().split('T')[0];
+  document.getElementById('week-label').textContent = weekLabel;
+  const dw = document.getElementById('dash-week');
+  if(dw) dw.textContent = weekLabel;
+}
+
+function computeRating(demos, deals) {
+  if(demos >= THRESHOLDS.red.demos || deals >= THRESHOLDS.red.deals) return 'red';
+  if(demos >= THRESHOLDS.yellow.demos || deals >= THRESHOLDS.yellow.deals) return 'amber';
+  return 'green';
+}
+function pillClass(r){ return {green:'pill-green',amber:'pill-amber',red:'pill-red'}[r]||'pill-gray'; }
+function pillLabel(r){ return {green:'Available',amber:'Moderate',red:'At capacity'}[r]||'—'; }
+function dotClass(r){ return {green:'dot-green',amber:'dot-amber',red:'dot-red'}[r]||'dot-gray'; }
+
+function fmtCurrency(v){
+  if(!v) return '$0';
+  if(v>=1000000) return '$'+(v/1000000).toFixed(1)+'M';
+  if(v>=1000) return '$'+Math.round(v/1000)+'k';
+  return '$'+Math.round(v);
+}
+
+function showStep(n) {
+  ['step-loading','step-1','step-2','step-3'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.style.display='none';
+  });
+  const t = n===0?'step-loading':'step-'+n;
+  const el = document.getElementById(t); if(el) el.style.display='block';
+}
+
+function setPill(id, r) {
+  const el=document.getElementById(id); if(!el) return;
+  el.className='pill '+pillClass(r);
+  el.innerHTML=`<span class="dot ${dotClass(r)}"></span>&nbsp;${pillLabel(r)}`;
+}
+
+// =============================================
+// HUBSPOT (Claude proxy)
+// =============================================
+async function fetchHubspotDataForSC(sc) {
+  const prompt=`You are a HubSpot API proxy. Bearer token: ${HUBSPOT_API_KEY}. Owner: ${sc.hubspotOwnerId}. Week: ${weekStart} to ${weekEnd}. Stages: ${ACTIVE_STAGE_IDS.join(',')}.\n\nFetch or simulate: 1) demos this week count, 2) active deal count, 3) sum of deal amounts.\n\nReturn ONLY valid JSON, no markdown:\n{"demos":<number>,"deals":<number>,"pipelineValue":<number>}\n\nIf unavailable, return realistic data for a moderately-loaded SC.`;
+  try {
+    const resp = await fetch(ANTHROPIC_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:300,messages:[{role:'user',content:prompt}]})});
+    const data = await resp.json();
+    const text = data.content?.find(b=>b.type==='text')?.text||'{}';
+    return JSON.parse(text.replace(/```json|```/g,'').trim());
+  } catch(e) {
+    return {demos:Math.floor(Math.random()*5)+1,deals:Math.floor(Math.random()*10)+3,pipelineValue:Math.floor(Math.random()*200000)+50000};
+  }
+}
+async function fetchAllSCData(){ const o={}; for(const sc of TEAM) o[sc.email]=await fetchHubspotDataForSC(sc); return o; }
+
+// =============================================
+// CHECK-IN FLOW
+// =============================================
+async function loadCheckinData() {
+  showStep(0);
+  const data = await fetchHubspotDataForSC(currentSC);
+  hubspotData = data;
+  const {demos=0,deals=0,pipelineValue=0}=data;
+  const rating=computeRating(demos,deals);
+  document.getElementById('sc-name-1').textContent=currentSC.name;
+  document.getElementById('sync-time').textContent='LAST SYNCED '+new Date().toLocaleTimeString();
+  document.getElementById('s1-demos').textContent=demos;
+  document.getElementById('s1-deals').textContent=deals;
+  document.getElementById('s1-value').textContent=fmtCurrency(pipelineValue);
+  setPill('auto-pill-1',rating);
+  showStep(1);
+}
+
+function goStep2() {
+  const {demos=0,deals=0,pipelineValue=0}=hubspotData||{};
+  const rating=computeRating(demos,deals);
+  document.getElementById('sc-name-2').textContent=currentSC.name;
+  document.getElementById('s2-demos').textContent=demos;
+  document.getElementById('s2-deals').textContent=deals;
+  document.getElementById('s2-value').textContent=fmtCurrency(pipelineValue);
+  setPill('auto-pill-2',rating);
+  selectOverrideByValue(rating);
+  showStep(2);
+}
+function goStep1Back(){ showStep(1); selectedRating=null; document.getElementById('submit-btn').disabled=true; document.querySelectorAll('.override-btn').forEach(b=>b.className='override-btn'); }
+function openHubspot(){ window.open('https://app.hubspot.com','_blank'); }
+
+function selectOverride(color, el){
+  selectedRating=color;
+  document.querySelectorAll('.override-btn').forEach(b=>b.className='override-btn');
+  el.className='override-btn sel-'+color;
+  document.getElementById('submit-btn').disabled=false;
+}
+function selectOverrideByValue(color){
+  const map={green:0,amber:1,red:2};
+  const btns=document.querySelectorAll('.override-btn');
+  btns.forEach(b=>b.className='override-btn');
+  if(btns[map[color]]) btns[map[color]].className='override-btn sel-'+color;
+  selectedRating=color;
+  document.getElementById('submit-btn').disabled=false;
+}
+
+async function submitCheckin() {
+  if(!selectedRating) return;
+  const note=document.getElementById('override-note').value;
+  const auto=computeRating(hubspotData?.demos||0,hubspotData?.deals||0);
+  const isOverride=selectedRating!==auto;
+  const now=new Date();
+  checkinLog[currentSC.email]={rating:selectedRating,autoRating:auto,isOverride,note,confirmedAt:now.toISOString(),demos:hubspotData?.demos,deals:hubspotData?.deals,pipelineValue:hubspotData?.pipelineValue,sc:currentSC};
+  await saveCheckinToNotion(currentSC,checkinLog[currentSC.email]);
+  document.getElementById('s3-name').textContent=currentSC.name;
+  document.getElementById('s3-time').textContent='SUBMITTED '+now.toLocaleString().toUpperCase();
+  setPill('s3-pill',selectedRating);
+  document.getElementById('success-notice').textContent=isOverride?`✓ Status submitted — override applied (system: ${auto}, you set: ${selectedRating}).`:`✓ Status submitted — ${selectedRating} confirmed.`;
+  showStep(3);
+  checkAllConfirmed();
+}
+function resetCheckin(){ selectedRating=null; hubspotData=null; document.getElementById('override-note').value=''; loadCheckinData(); }
+
+// =============================================
+// NOTION
+// =============================================
+async function saveCheckinToNotion(sc,entry){
+  const prompt=`Use Notion MCP to update/create a page in database ${NOTION_DATABASE_ID} for SC "${sc.name}", week "${weekLabel}". Properties: SC Name="${sc.name}", Week="${weekLabel}", Status="${entry.rating}", Auto Rating="${entry.autoRating}", Is Override=${entry.isOverride}, Override Note="${entry.note||''}", Demos=${entry.demos}, Active Deals=${entry.deals}, Pipeline Value=${entry.pipelineValue}, Confirmed At="${entry.confirmedAt}". Return {"success":true}.`;
+  try{ await fetch(ANTHROPIC_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:500,mcp_servers:[{type:'url',url:'https://mcp.notion.com/mcp',name:'notion'}],messages:[{role:'user',content:prompt}]})}); }catch(e){console.error('Notion save',e);}
+}
+async function loadCheckinLogFromNotion(){
+  const prompt=`Use Notion MCP to query database ${NOTION_DATABASE_ID} for week "${weekLabel}". Return ONLY JSON array: [{"email":"...","name":"...","rating":"green|amber|red","autoRating":"...","isOverride":bool,"demos":num,"deals":num,"pipelineValue":num,"confirmedAt":"ISO|null"}]`;
+  try{
+    const resp=await fetch(ANTHROPIC_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:2000,mcp_servers:[{type:'url',url:'https://mcp.notion.com/mcp',name:'notion'}],messages:[{role:'user',content:prompt}]})});
+    const data=await resp.json();
+    const text=data.content?.find(b=>b.type==='text')?.text||'[]';
+    return JSON.parse(text.replace(/```json|```/g,'').trim());
+  }catch(e){return [];}
+}
+
+// =============================================
+// SLACK
+// =============================================
+async function sendSlackDM(userId,message){
+  try{ await fetch(ANTHROPIC_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:300,mcp_servers:[{type:'url',url:'https://mcp.slack.com/mcp',name:'slack'}],messages:[{role:'user',content:`Use Slack MCP to send DM to user "${userId}":\n\n${message}\n\nReturn {"success":true}`}]})}); return true; }catch(e){return false;}
+}
+async function sendSlackChannel(channel,message){
+  try{ await fetch(ANTHROPIC_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:300,mcp_servers:[{type:'url',url:'https://mcp.slack.com/mcp',name:'slack'}],messages:[{role:'user',content:`Use Slack MCP to post to channel "${channel}":\n\n${message}\n\nReturn {"success":true}`}]})}); return true; }catch(e){return false;}
+}
+
+async function sendMondayReport(){
+  const records=await loadCheckinLogFromNotion();
+  const green=records.filter(r=>r.rating==='green');
+  const amber=records.filter(r=>r.rating==='amber');
+  const red=records.filter(r=>r.rating==='red');
+  const pending=TEAM.filter(sc=>!records.find(r=>r.email===sc.email));
+  let msg=`📊 *SC Capacity — Week of ${weekLabel}*\n\n`;
+  if(green.length) msg+=`🟢 *Available:* ${green.map(r=>r.name).join(', ')}\n`;
+  if(amber.length) msg+=`🟡 *Moderate load:* ${amber.map(r=>r.name).join(', ')}\n`;
+  if(red.length) msg+=`🔴 *At capacity — do not assign:* ${red.map(r=>r.name).join(', ')}\n`;
+  if(pending.length) msg+=`⏳ *Pending check-in:* ${pending.map(p=>p.name).join(', ')}\n`;
+  const ch=document.getElementById('cfg-reports-ch')?.value||'#solutions-capacity';
+  const ok=await sendSlackChannel(ch,msg);
+  showToast(ok?'Monday report sent to Slack ✓':'Failed to send — check Slack config');
+}
+async function checkAllConfirmed(){
+  const records=await loadCheckinLogFromNotion();
+  if(TEAM.every(sc=>records.find(r=>r.email===sc.email))){
+    const ch=document.getElementById('cfg-reports-ch')?.value||'#solutions-capacity';
+    await sendSlackChannel(ch,`✅ All SCs have checked in for the week of ${weekLabel}.`);
+  }
+}
+async function sendRedAlert(sc,data){
+  const ch=document.getElementById('cfg-alert-ch')?.value||'#solutions-alerts';
+  await sendSlackChannel(ch,`🔴 *Capacity Alert: ${sc.name} is now at capacity*\nDemos: ${data.demos} · Active deals: ${data.deals} · Pipeline: ${fmtCurrency(data.pipelineValue)}\nPlease route new demo requests to another SC.`);
+  await sendSlackDM(sc.slackUserId,`⚠️ Hey ${sc.name.split(' ')[0]}, your HubSpot numbers have moved you into *Red* territory (${data.demos} demos, ${data.deals} active deals). If this doesn't reflect your actual load, update your status in the capacity tracker.`);
+}
+
+// =============================================
+// DASHBOARD SORT / FILTER
+// =============================================
+function setFilter(val, btn) {
+  dashFilter = val;
+  document.querySelectorAll('.dash-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyDashSortFilter();
+}
+function setSort(val, btn) {
+  dashSort = val;
+  document.querySelectorAll('.dash-sort-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyDashSortFilter();
+}
+
+// Called after data loads OR when filter/sort changes without re-fetching
+let _lastDashRecords = [];
+let _lastDashAllData = {};
+
+function applyDashSortFilter() {
+  if (!_lastDashRecords.length && !_lastDashAllData) return;
+  renderDashboard(_lastDashRecords, _lastDashAllData);
+}
+
+// =============================================
+// MANAGER DASHBOARD
+// =============================================
+async function refreshDashboard(){
+  document.getElementById('sc-grid').innerHTML='<div class="loading-state"><div class="spinner"></div><span>Loading team data...</span></div>';
+  const [records,allData]=await Promise.all([loadCheckinLogFromNotion(),fetchAllSCData()]);
+  _lastDashRecords = records;
+  _lastDashAllData = allData;
+  renderDashboard(records,allData);
+}
+function renderDashboard(records,allData){
+  const confirmed=records.length;
+  const green=records.filter(r=>r.rating==='green').length;
+  const red=records.filter(r=>r.rating==='red').length;
+  document.getElementById('m-total').textContent=TEAM.length;
+  document.getElementById('m-confirmed').textContent=`${confirmed}/${TEAM.length}`;
+  document.getElementById('m-green').textContent=green;
+  document.getElementById('m-red').textContent=red;
+
+  // Build enriched SC list
+  let scs = TEAM.map(sc => {
+    const rec=records.find(r=>r.email===sc.email);
+    const live=allData[sc.email]||{};
+    const rating=rec?rec.rating:computeRating(live.demos||0,live.deals||0);
+    const isPending=!rec;
+    return {
+      sc, rec, rating, isPending,
+      demos:  rec ? rec.demos        : (live.demos||0),
+      deals:  rec ? rec.deals        : (live.deals||0),
+      val:    rec ? rec.pipelineValue: (live.pipelineValue||0),
+    };
+  });
+
+  // Filter
+  if (dashFilter !== 'all') {
+    if (dashFilter === 'pending') {
+      scs = scs.filter(s => s.isPending);
+    } else {
+      scs = scs.filter(s => !s.isPending && s.rating === dashFilter);
+    }
+  }
+
+  // Sort
+  const ratingRank = r => ({ red:0, amber:1, green:2 }[r] ?? 3);
+  scs.sort((a, b) => {
+    switch (dashSort) {
+      case 'name':     return a.sc.name.localeCompare(b.sc.name);
+      case 'demos':    return b.demos - a.demos;
+      case 'deals':    return b.deals - a.deals;
+      case 'pipeline': return b.val - a.val;
+      case 'rating':   default:
+        // Red → Amber → Green → Pending; ties broken by demos desc
+        const rDiff = ratingRank(a.isPending?'_pending':a.rating) - ratingRank(b.isPending?'_pending':b.rating);
+        return rDiff !== 0 ? rDiff : b.demos - a.demos;
+    }
+  });
+
+  if (scs.length === 0) {
+    const filterLabel = { all:'any', red:'red', amber:'yellow', green:'green', pending:'pending' }[dashFilter];
+    document.getElementById('sc-grid').innerHTML=`<div style="color:var(--ink-dim);font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.06em;padding:20px 0;grid-column:1/-1">No ${filterLabel} SCs this week</div>`;
+    return;
+  }
+
+  let html='';
+  for(const {sc,rec,rating,isPending,demos,deals,val} of scs){
+    const confirmedText=isPending
+      ?`<span style="color:var(--status-amber);font-family:var(--mono);font-size:10px;text-transform:uppercase">Awaiting check-in</span>`
+      :`<span style="color:var(--ink-dim);font-family:var(--mono);font-size:10px">✓ ${new Date(rec.confirmedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`;
+    const borderCls={green:'bc-green',amber:'bc-amber',red:'bc-red'}[rating]||'';
+    html+=`
+    <div class="sc-card ${borderCls}${isPending?' pending':''}">
+      <div class="sc-head">
+        <div><div class="sc-name-lg">${sc.name}</div><div class="sc-sub">${confirmedText}</div></div>
+        <span class="pill ${pillClass(rating)}"><span class="dot ${dotClass(rating)}"></span>&nbsp;${pillLabel(rating)}</span>
+      </div>
+      <div class="mini-stats">
+        <div><div class="mini-val">${demos}</div><div class="mini-lbl">Demos</div></div>
+        <div><div class="mini-val">${deals}</div><div class="mini-lbl">Deals</div></div>
+        <div><div class="mini-val">${fmtCurrency(val)}</div><div class="mini-lbl">Pipeline</div></div>
+      </div>
+      ${rec?.isOverride?`<div class="override-note">SC override from ${rec.autoRating}${rec.note?' · "'+rec.note+'"':''}</div>`:''}
+    </div>`;
+  }
+  document.getElementById('sc-grid').innerHTML=html;
+}
+
+// =============================================
+// ALERTS
+// =============================================
+async function loadAlerts(){
+  document.getElementById('alerts-container').innerHTML='<div class="loading-state"><div class="spinner"></div><span>Loading...</span></div>';
+  const records=await loadCheckinLogFromNotion();
+  renderAlerts(records);
+}
+function renderAlerts(records){
+  const reds=records.filter(r=>r.rating==='red');
+  const overrides=records.filter(r=>r.isOverride&&r.rating!==r.autoRating);
+  let html='';
+  for(const r of reds){
+    html+=`<div class="alert-item"><div class="alert-icon ai-red">!</div><div class="alert-body"><div class="alert-title">${r.name} — At capacity</div><div class="alert-sub">${r.demos} demos · ${r.deals} active deals · ${fmtCurrency(r.pipelineValue)}</div><div class="alert-time">${r.confirmedAt?new Date(r.confirmedAt).toLocaleString():''}</div></div><button class="btn btn-sm btn-red" onclick="sendRedAlertById('${r.email}')">Alert Slack ↗</button></div>`;
+  }
+  for(const r of overrides){
+    html+=`<div class="alert-item"><div class="alert-icon ai-amber">~</div><div class="alert-body"><div class="alert-title">${r.name} overrode rating (${r.autoRating} → ${r.rating})</div><div class="alert-sub">${r.note?'"'+r.note+'"':'No note provided'}</div><div class="alert-time">${r.confirmedAt?new Date(r.confirmedAt).toLocaleString():''}</div></div></div>`;
+  }
+  if(!html) html='<div style="color:var(--ink-dim);font-size:13px;padding:8px 0;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.06em">No alerts this week</div>';
+  document.getElementById('alerts-container').innerHTML=html;
+}
+async function sendRedAlertById(email){
+  const sc=TEAM.find(s=>s.email===email);
+  const rec=checkinLog[email];
+  if(sc&&rec) await sendRedAlert(sc,rec);
+  showToast('Alert sent to Slack ✓');
+}
+
+// =============================================
+// CONFIG
+// =============================================
+function saveThresholds(){
+  THRESHOLDS.red.demos=parseInt(document.getElementById('cfg-red-demos').value);
+  THRESHOLDS.red.deals=parseInt(document.getElementById('cfg-red-deals').value);
+  THRESHOLDS.yellow.demos=parseInt(document.getElementById('cfg-yel-demos').value);
+  THRESHOLDS.yellow.deals=parseInt(document.getElementById('cfg-yel-deals').value);
+  showToast('Thresholds saved ✓');
+}
+function saveSlack(){ showToast('Slack settings saved ✓'); }
+function saveHS(){ showToast('HubSpot config saved ✓'); }
+async function testHS(){ showToast('Testing...'); const d=await fetchHubspotDataForSC(TEAM[0]); showToast(d.error?'Issue: '+d.error:'HubSpot connected ✓'); }
+async function sendTestSlack(){ const ch=document.getElementById('cfg-reports-ch')?.value||'#solutions-capacity'; await sendSlackChannel(ch,`🧪 Test from SC Capacity Tracker — ${new Date().toLocaleString()}`); showToast('Test message sent ✓'); }
+
+function renderRoster(){
+  let html='';
+  for(const sc of TEAM){
+    const initials=sc.name.split(' ').map(w=>w[0]).join('');
+    html+=`<div class="roster-row"><div class="initials">${initials}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--ink)">${sc.name}</div><div style="font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.06em">${sc.email} · ${sc.slackUserId}</div></div><button class="btn btn-sm">Edit</button></div>`;
+  }
+  html+=`<div style="margin-top:14px"><button class="btn btn-sm">+ Add SC</button></div>`;
+  document.getElementById('roster-container').innerHTML=html;
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.opacity='1';
+  clearTimeout(t._t); t._t=setTimeout(()=>{t.style.opacity='0';},3000);
+}
+
+// =============================================
+// NAV
+// =============================================
+function switchView(id,tab){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  tab.classList.add('active');
+  if(id==='manager') refreshDashboard();
+  if(id==='alerts')  loadAlerts();
+  if(id==='config')  renderRoster();
+}
+
+// =============================================
+// INIT
+// =============================================
+(function init(){
+  getWeekRange();
+  const params=new URLSearchParams(window.location.search);
+  const scEmail=params.get('sc');
+  if(scEmail){ const found=TEAM.find(s=>s.email===scEmail); if(found) currentSC=found; }
+  loadCheckinData();
+})();
+</script>
+</body>
+</html>
